@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite" parallel="tests" thread-count="5">
+
+    <groups>
+		<run>
+			<include name = "smoke"/>
+		</run>
+    </groups>
+	<listeners>
+		<listener class-name = "org.appiumtest.base.Listeners"/>
+	</listeners>
+	
+	<parameter name = "browser" value="chrome"/> <!--Global Level when used under the <suite> tag  Use on @Test:- @Parameters({"browser"})-->
+	
+  <test name="IOSTests">
+  <parameter name = "URL" value="google.com"/> <!--Test Level when used under the <test> tag  Use on @Test:- @Parameters({"URL"})-->
+  <parameter name = "accessKey" value="BHF4789!huh8%$PL56VFHSY"/> <!-- @Parameters({"URL","accessKey"}) ,, In method declaration, mention both in arguments-->
+  <packages>
+  	<package name="android"></package> <!-- to run all test within a package-->
+  </packages>
+    <classes>
+      <class name="org.appiumtest.ios.IOSTests">
+      	<methods>
+      		<include name="testLogin"/> <!-- includes only test1 from the class-->
+      		<exclude name="testDashboard"/>
+      		<include name="test.*"/> <!--include test with name starting with 'test'-->
+      	</methods>
+      </class>
+    </classes>
+  </test> <!-- Test -->
+    <test name="GeneralStoreTest">
+    <classes>
+      <class name="org.appiumtest.android.GeneralStoreTest"/>
+    </classes>
+  </test> 
+</suite> <!-- Suite -->

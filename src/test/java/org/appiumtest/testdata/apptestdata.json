@@ -1,0 +1,19 @@
+[
+	{
+		"name": "Ejaz",
+		"gender": "male",
+		"country": "Argentina"
+	},
+	
+	{
+		"name": "Saba",
+		"gender": "female",
+		"country": "Ausralia"
+	},
+	
+	{
+		"name": "SabaP",
+		"gender": "female",
+		"country": ""
+	}
+]
