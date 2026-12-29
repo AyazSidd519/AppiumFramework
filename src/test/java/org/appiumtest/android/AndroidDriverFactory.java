@@ -71,7 +71,7 @@ public class AndroidDriverFactory {
 		    //options.setCapability("appium:chromedriver_autodownload", true);
 
 
-            //URI uri = new URI("http://127.0.0.1:4723"); //uri.toURL()
+            URI uri = new URI("http://127.0.0.1:4723"); //uri.toURL()
             driver = new AndroidDriver(service.getUrl(),options);
             driverThread.set(driver);
 

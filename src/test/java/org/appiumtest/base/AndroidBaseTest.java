@@ -29,8 +29,8 @@ import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 
 
-public class AndroidBaseTest extends AppiumUtils{
-	private static AppiumDriverLocalService service;
+public class AndroidBaseTest extends AppiumServerListener{
+	//private static AppiumDriverLocalService service;
 	public AndroidDriver driver; // ← All child test classes inherit this
 	protected FormPage form;
 
@@ -40,16 +40,16 @@ public class AndroidBaseTest extends AppiumUtils{
 	
 	  Properties prop = new Properties();
 	  prop.load(new FileInputStream(System.getProperty("user.dir") +"//src//main//java//org//appiumtest//resources//config.properties"));
-	  
-	  // Provide ipAddress from terminal: ejaz@Ejazs-MacBook-Pro AppiumFramework % mvn test -PRegression -DipAddr=127.0.0.1
-	  String ipAddress = System.getProperty("ipAddr") != null ? System.getProperty("ipAddr") : prop.getProperty("ipAddress");
-	  // ipAddress = prop.getProperty("ipAddress");
-	  String port = prop.getProperty("androidPort");
-	  
-	  service = startAppiumServer(ipAddress, Integer.parseInt(port));
-	  System.out.println("Starting Appium Server");
-	  service.start();
-	  System.out.println("Appium server started at: " + service.getUrl());
+//	  
+//	  // Provide ipAddress from terminal: ejaz@Ejazs-MacBook-Pro AppiumFramework % mvn test -PRegression -DipAddr=127.0.0.1
+//	  String ipAddress = System.getProperty("ipAddr") != null ? System.getProperty("ipAddr") : prop.getProperty("ipAddress");
+//	  // ipAddress = prop.getProperty("ipAddress");
+//	  String port = prop.getProperty("androidPort");
+//	  
+//	  service = startAppiumServer(ipAddress, Integer.parseInt(port));
+//	  System.out.println("Starting Appium Server");
+//	  service.start();
+//	  System.out.println("Appium server started at: " + service.getUrl());
 	  
 	  AndroidDriverFactory.getInstance().initDriver(service, prop);
 	  driver = AndroidDriverFactory.getInstance().getDriver();
@@ -72,12 +72,12 @@ public class AndroidBaseTest extends AppiumUtils{
 	  driver.quit();
 	  //DriverFactory.getInstance().quitDriver();
 	  System.out.println("Driver quitting done...");
-	  System.out.println("Stopping Appium Server...");
+//	  System.out.println("Stopping Appium Server...");
 	  //AppiumServer.stopServer();
-	  if (service != null) {
-          service.stop();
-          System.out.println("Appium server stopped.");
-          }
+//	  if (service != null) {
+//          service.stop();
+//          System.out.println("Appium server stopped.");
+//          }
   }
 
 }

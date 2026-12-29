@@ -10,7 +10,7 @@ import io.appium.java_client.AppiumBy;
 
 public class IOSTests extends IOSBaseTest {
 
-	@Test(groups= {"regression"})
+	@Test(groups= {"smoke"})
 	public void testIOS() throws InterruptedException {
 		Thread.sleep(4000);
 		AlertViewPage alertView  = hp.selectAlertViews();

@@ -29,9 +29,9 @@ import io.appium.java_client.ios.IOSDriver;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 
-public class IOSBaseTest extends AppiumUtils{
+public class IOSBaseTest extends AppiumServerListener{
 	public static IOSDriver driver;
-	private static AppiumDriverLocalService service;
+	//private static AppiumDriverLocalService service;
 	protected HomePage hp;
 	  
 	@BeforeSuite(alwaysRun=true)
@@ -46,15 +46,15 @@ public class IOSBaseTest extends AppiumUtils{
 //			        //.withArgument(() -> "--allow-insecure", "uiautomator2:chromedriver_autodownload")
 //			        .build();
 
-		  Properties prop = new Properties();
-		  prop.load(new FileInputStream(System.getProperty("user.dir") +"//src//main//java//org//appiumtest//resources//config.properties"));
-		  String ipAddress = prop.getProperty("ipAddress");
-		  String port = prop.getProperty("iOSPort");
-		  
-		  service = startAppiumServer(ipAddress, Integer.parseInt(port));
-		  System.out.println("Starting Appium Server");
-		  service.start();
-		  System.out.println("Appium server started at: " + service.getUrl());
+//		  Properties prop = new Properties();
+//		  prop.load(new FileInputStream(System.getProperty("user.dir") +"//src//main//java//org//appiumtest//resources//config.properties"));
+//		  String ipAddress = prop.getProperty("ipAddress");
+//		  String port = prop.getProperty("iOSPort");
+//		  
+//		  service = startAppiumServer(ipAddress, Integer.parseInt(port));
+//		  System.out.println("Starting Appium Server");
+//		  service.start();
+//		  System.out.println("Appium server started at: " + service.getUrl());
 		  
 		  driver = IOSDriverFactory.initDriver(service);
 		  hp = new HomePage(driver);
@@ -67,10 +67,10 @@ public class IOSBaseTest extends AppiumUtils{
 	  public void tearDown() {
 		  IOSDriverFactory.quitDriver();
 		  //driver.quit();
-		  if (service != null) {
-			  service.stop();
-			  System.out.println("Appium server stopped.");
-		  }
+//		  if (service != null) {
+//			  service.stop();
+//			  System.out.println("Appium server stopped.");
+//		  }
 		  
 		  
 	  }

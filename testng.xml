@@ -3,6 +3,7 @@
 <suite name="Suite" parallel="tests" thread-count="5">
 	<listeners>
 	<listener class-name = "org.appiumtest.base.Listeners"/>
+	<listener class-name = "org.appiumtest.base.AppiumServerListener"/>
 	</listeners>
   <test name="IOSTests">
     <classes>
