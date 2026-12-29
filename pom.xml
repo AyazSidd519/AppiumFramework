@@ -74,6 +74,7 @@
     	</pluginManagement>
     </build> 
 	</profile>
+	
 	<profile>
 	<id>Smoke</id>
 		<build>
