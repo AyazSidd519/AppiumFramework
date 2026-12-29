@@ -57,7 +57,7 @@ public class GeneralStoreTest extends AndroidBaseTest {
 		form.setGender(input.get("gender"));
 		//form.setGender("male");
 		form.setCountry(input.get("country"));
-		
+		Thread.sleep(2000);
 		
 		
 //		ProductCatalogue pc = form.clickLetsShopButton();
