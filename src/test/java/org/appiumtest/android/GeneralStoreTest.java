@@ -75,7 +75,7 @@ public class GeneralStoreTest extends AndroidBaseTest {
 //		cartPage.goToWebsitePage();
 		
 		
-		//Thread.sleep(5000);
+		Thread.sleep(5000);
 		
 		
 		
